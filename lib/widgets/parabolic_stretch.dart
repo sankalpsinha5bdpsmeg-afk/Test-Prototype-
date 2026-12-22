@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wrap any scrollable (ListView, GridView, CustomScrollView,
 /// SingleChildScrollView) to get the WhatsApp/Discord-style
