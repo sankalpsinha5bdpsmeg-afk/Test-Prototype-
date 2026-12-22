@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+.dart';
 
 import '../core/theme/app_colors.dart';
 import '../models/app_state.dart';
@@ -42,18 +42,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       ),
                       onPressed: _startSession,
-                      icon: const Icon(Icons.play_arrow_rounded,
-                          color: AppColors.navyPrimary),
-                      label: const Text('Start focus session',
-                          style: TextStyle(
-                              color: AppColors.navyPrimary,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 16)),
+                      icon: const Icon(
+                        Icons.play_arrow_rounded,
+                        color: AppColors.navyPrimary,
+                      ),
+                      label: const Text(
+                        'Start focus session',
+                        style: TextStyle(
+                          color: AppColors.navyPrimary,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
+                        ),
+                      ),
                     ),
                     if (SessionState.I.running) ...[
                       const SizedBox(height: 8),
-                      const Text('Session running',
-                          style: TextStyle(color: Colors.white54)),
+                      const Text(
+                        'Session running',
+                        style: TextStyle(color: Colors.white54),
+                      ),
                     ],
                     const SizedBox(height: 16),
                     _statsBanner(),
@@ -67,13 +74,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Weekly reactions',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w900)),
+                          const Text(
+                            'Weekly reactions',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
                           const SizedBox(height: 8),
                           SmoothReactionGraph(
-                              points: const [40, 65, 50, 80, 60, 90, 75]),
+                            points: const [40, 65, 50, 80, 60, 90, 75],
+                          ),
                         ],
                       ),
                     ),
@@ -92,13 +103,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _statsBanner() {
+ Widget _statsBanner() {
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [AppColors.navySurface, Color(0xFF1C2547)],
         ),
@@ -118,13 +125,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _stat(String v, String l) {
     return Column(
       children: [
-        Text(v,
-            style: const TextStyle(
-                color: AppColors.focusMint,
-                fontSize: 20,
-                fontWeight: FontWeight.w900)),
+        Text(
+          v,
+          style: const TextStyle(
+            color: AppColors.focusMint,
+            fontSize: 20,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
         const SizedBox(height: 4),
-        Text(l, style: const TextStyle(color: Colors.white54, fontSize: 11)),
+        Text(
+          l,
+          style: const TextStyle(color: Colors.white54, fontSize: 11),
+        ),
       ],
     );
   }
@@ -134,16 +147,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.navySurface,
-       (20),
-        border: Border.all(color: Colors.white 0.06)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withOpacity(0.06)),
       ),
       child: const Row(
         children: [
           Icon(Icons.campaign_rounded, color: AppColors.focusMint),
           SizedBox(width: 12),
           Expanded(
-            child: Text('Sponsored — try FocusFlow Pro',
-                style: TextStyle(color: Colors.white70)),
+            child: Text(
+              'Sponsored — try FocusFlow Pro',
+              style: TextStyle(color: Colors.white70),
+            ),
           ),
         ],
       ),
