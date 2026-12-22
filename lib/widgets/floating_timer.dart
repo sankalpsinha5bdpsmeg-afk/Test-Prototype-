@@ -67,3 +67,4 @@ class _FloatingTimerState extends State<FloatingTimer> {
     );
   }
 }
+
