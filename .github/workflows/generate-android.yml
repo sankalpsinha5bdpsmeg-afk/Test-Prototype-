@@ -1,0 +1,30 @@
+name: Generate Android Folder
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Generate android folder
+        run: flutter create . --project-name test_prototype
+
+      - name: Add camera permission
+        run: |
+          FILE=android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <application|' "$FILE"
+
+      - name: Commit android folder
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add android/
+          git commit -m "Add Android platform folder"
+          git push
