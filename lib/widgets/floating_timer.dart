@@ -1,6 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import '../core/theme/app_colors.dart';
+import 'package:flutter/materialcore/theme/app_colors.dart';
 import '../models/app_state.dart';
 
 class FloatingTimer extends StatefulWidget {
@@ -39,32 +38,25 @@ class _FloatingTimerState extends State<FloatingTimer> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => Navigator.pushNamed(context, '/stop'),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: AppColors.navySurface,
-          borderRadius: BorderRadius.circular(32),
-          boxShadow: const [
-            BoxShadow(color: Color(0x4D000000), blurRadius: 12),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.timer_rounded,
-                color: AppColors.focusMint, size: 20),
-            const SizedBox(width: 8),
-            Text(_label,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 16)),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.navySurface,
+        borderRadius: BorderRadius.circular(32),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.timer_rounded,
+              color: AppColors.focusMint, size: 20),
+          const SizedBox(width: 8),
+          Text(_label,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16)),
+        ],
       ),
     );
   }
 }
-
