@@ -12,7 +12,10 @@ void main() {
 class RioApp extends StatelessWidget {
   const RioApp({super.key});
 
-  @ 'Rio',
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Rio',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
