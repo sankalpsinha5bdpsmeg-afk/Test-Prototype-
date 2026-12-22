@@ -10,7 +10,7 @@ class SessionState {
 
   Duration get elapsed => _startTime == null
       ? Duration.zero
-      : DateTime.now().);
+      : DateTime.now().difference(_startTime!);
 }
 
 class DashboardPrefs {
