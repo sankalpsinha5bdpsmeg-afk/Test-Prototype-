@@ -1,24 +1,22 @@
-name: rio
-description: Rio — focus & screen-time companion app
+name: your_app_name   # keep your existing name
+description: A new Flutter project.
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.2.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  qr_flutter: ^4.1.0
-  mobile_scanner: ^4.0.0
-  # optional (Android overlay timer over other apps):
-  # flutter_overlay_window: ^0.4.5
+  material_ui: ^1.0.0    # ← add this line; check pub.dev for the latest version
+
+  # ... keep your other existing dependencies below (cupertino_icons, etc.)
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
+  flutter_lints: ^4.0.0
 
 flutter:
   uses-material-design: true
-
