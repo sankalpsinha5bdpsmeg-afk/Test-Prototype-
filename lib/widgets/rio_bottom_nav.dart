@@ -7,19 +7,25 @@ class RioBottomNav extends StatelessWidget {
     required this.currentIndex,
     required this.onTap,
   });
+
   final int currentIndex;
   final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    final dark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       decoration: BoxDecoration(
         color: dark ? AppColors.navySurface : Colors.white,
         borderRadius: BorderRadius.circular(24),
         boxShadow: const [
           BoxShadow(
-              color: Color(0x29000A1E),
-              blurRadius: 20, offset: Offset(0, 8)),
+            color: Color(0x29000A1E),
+            blurRadius: 20,
+            offset: Offset(0, 8),
+          ),
         ],
       ),
       child: SafeArea(
@@ -41,6 +47,7 @@ class RioBottomNav extends StatelessWidget {
   Widget _item(BuildContext context, int i, IconData icon, String label) {
     final selected = i == currentIndex;
     final dark = Theme.of(context).brightness == Brightness.dark;
+
     return GestureDetector(
       onTap: () => onTap(i),
       behavior: HitTestBehavior.opaque,
@@ -49,25 +56,33 @@ class RioBottomNav extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.focusMint.withOpacity(0.15)
+              ? AppColors.focusMint.withValues(alpha: 0.15)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 22,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 22,
               color: selected
                   ? AppColors.focusMint
-                  : AppColors.textSecondary(dark)),
-          const SizedBox(height: 2),
-          Text(label,
+                  : AppColors.textSecondary(dark),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
                 color: selected
                     ? AppColors.focusMint
                     : AppColors.textSecondary(dark),
-              )),
-        ]),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
