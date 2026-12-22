@@ -65,8 +65,8 @@ class _CurvePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          AppColors.focusMint.withOpacity(0.25),
-          AppColors.focusMint.withOpacity(0.0),
+          AppColors.focusMint.withValues(alpha:0.25),
+          AppColors.focusMint.withValues(alpha:0.0),
         ]).createShader(Offset.zero & size));
   }
 
