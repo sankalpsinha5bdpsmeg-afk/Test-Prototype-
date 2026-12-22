@@ -1,4 +1,4 @@
-.dart';
+import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
 import '../models/app_state.dart';
@@ -103,9 +103,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
       ),
- Widget _statsBanner() {
+    );
+  }
+
+  Widget _statsBanner() {
     return Container(
-      padding: const EdgeInsets decoration: BoxDecoration(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [AppColors.navySurface, Color(0xFF1C2547)],
         ),
