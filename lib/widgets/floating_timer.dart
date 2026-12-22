@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
-.dart';
+import '../models/app_state.dart';
 
 class FloatingTimer extends StatefulWidget {
   const FloatingTimer({super.key});
@@ -20,7 +20,7 @@ class _FloatingTimerState extends State<FloatingTimer> {
   void initState() {
     super.initState();
     _elapsed = SessionState.I.elapsed;
-    _tick = Timer.period(seconds: 1), (_) {
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       setState(() => _elapsed = SessionState.I.elapsed);
     });
@@ -50,14 +50,16 @@ class _FloatingTimerState extends State<FloatingTimer> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.timer_rounded,
-              color: AppColors.focusMint, size: 20),
+          const Icon(Icons.timer_rounded, color: AppColors.focusMint, size: 20),
           const SizedBox(width: 8),
-          Text(_label,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16)),
+          Text(
+            _label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 16,
+            ),
+          ),
         ],
       ),
     );
