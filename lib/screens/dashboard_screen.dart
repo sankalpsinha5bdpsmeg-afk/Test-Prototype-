@@ -31,54 +31,52 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(20),
                   children: [
-                    if (!Session                      FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.focusMint,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
-                        ),
-                        onPressed: _startSession,
-                        icon: const Icon(Icons.play_arrow_rounded,
-                            color: AppColors.navyPrimary),
-                        label: const Text('Start focus session',
-                                                           color: AppColors.navyPrimary,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 16)),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.focusMint,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
                       ),
+                      onPressed: _startSession,
+                      icon: const Icon(Icons.play_arrow_rounded,
+                          color: AppColors.navyPrimary),
+                      label: const Text('Start focus session',
+                          style: TextStyle(
+                              color: AppColors.navyPrimary,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 16)),
+                    ),
                     if (SessionState.I.running) ...[
                       const SizedBox(height: 8),
                       const Text('Session running',
                           style: TextStyle(color: Colors.white54)),
                     ],
-                    const SizedBox),
-                    if (DashboardPrefs.I.showStatsBanner) _statsBanner(),
                     const SizedBox(height: 16),
-                    if (DashboardPrefs.I.showWeeklyGraph)
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppColors.navySurface,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Weekly reactions',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w900)),
-                            const SizedBox(height: 8),
-                            SmoothReactionGraph(
-                                points: [40, 65, 50, 80, 60, 90, 75]),
-                          ],
-                        ),
+                    _statsBanner(),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.navySurface,
+                        borderRadius: BorderRadius.circular(20),
                       ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Weekly reactions',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900)),
+                          const SizedBox(height: 8),
+                          SmoothReactionGraph(
+                              points: const [40, 65, 50, 80, 60, 90, 75]),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: 16),
-                    if (DashboardPrefs.I.showMiniLeaderboard)
-                      MiniLeaderboard(users: leaderboardUsers),
-                    const SizedBox(height: 16),
-                    if (DashboardPrefs.I.showAd) _adCard(),
+                    MiniLeaderboard(users: leaderboardUsers),
+                    const SizedBox(height                    _adCard(),
                   ],
                 ),
               ),
