@@ -34,7 +34,6 @@ class _FloatingTimerState extends State<FloatingTimer> {
 
   String get _label {
     final h = _elapsed.inHours;
-    final m = _elapsed.inMinutes.remainder(60).toString().padLeft(2, '0');
     final s = _elapsed.inSeconds.remainder(60).toString().padLeft(2, '0');
     return h > 0 ? 'h:h:h:m:s′:′s' : 's′:′m:$s';
   }
