@@ -73,3 +73,4 @@ class _CurvePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CurvePainter old) => old.line != line;
 }
+
