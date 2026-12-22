@@ -11,11 +11,10 @@ class QrScannerScreen extends StatelessWidget {
       backgroundColor: AppColors.navyPrimary,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Scan exit code',
-            style: TextStyle(color: Colors.white)),
-      ),
+        title: const      ),
       body: MobileScanner(
-        onDetect: (capture code = capture.barcodes.firstOrNull?.rawValue;
+        onDetect: (capture) {
+          final code = capture.barcodes.firstOrNull?.rawValue;
           if (code != null && code.startsWith('rio://exit')) {
             // Valid exit token → unlock
             Navigator.pop(context, code);
