@@ -1,17 +1,18 @@
-name: your_app_name   # keep your existing name
-description: A new Flutter project.
+name: test_prototype
+description: Test Prototype - a focus-session app with reaction tracking, leaderboards, and QR-based exit flow.
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.2.0 <4.0.0'
+  sdk: '>=3.5.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.0.0    # ← add this line; check pub.dev for the latest version
 
-  # ... keep your other existing dependencies below (cupertino_icons, etc.)
+  material_ui: ^1.0.0
+
+  cupertino_icons: ^1.0.8
 
 dev_dependencies:
   flutter_test:
