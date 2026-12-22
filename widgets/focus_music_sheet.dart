@@ -10,6 +10,9 @@ void showFocusMusicSheet(BuildContext context) {
     builder: (_) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const Padding(padding: EdgeInsets.all(16),
+  child: Text('Focus music',
+      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+),
            Weight: FontWeight.w900))),
         ...kFocusTracks.map((t) => ListTile(
               leading: const Icon(Icons.music_note_rounded),
