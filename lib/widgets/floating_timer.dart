@@ -1,6 +1,9 @@
 import 'dart:async';
-import 'package:flutter/materialcore/theme/app_colors.dart';
-import '../models/app_state.dart';
+
+import 'package:flutter/material.dart';
+
+import '../core/theme/app_colors.dart';
+.dart';
 
 class FloatingTimer extends StatefulWidget {
   const FloatingTimer({super.key});
@@ -17,7 +20,7 @@ class _FloatingTimerState extends State<FloatingTimer> {
   void initState() {
     super.initState();
     _elapsed = SessionState.I.elapsed;
-    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+    _tick = Timer.period(seconds: 1), (_) {
       if (!mounted) return;
       setState(() => _elapsed = SessionState.I.elapsed);
     });
