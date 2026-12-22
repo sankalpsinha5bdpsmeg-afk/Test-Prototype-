@@ -1,5 +1,3 @@
-import 'dart:async';
-
 class SessionState {
   SessionState._();
   static final SessionState I = SessionState._();
@@ -12,7 +10,7 @@ class SessionState {
 
   Duration get elapsed => _startTime == null
       ? Duration.zero
-      : DateTime.now().difference(_startTime!);
+      : DateTime.now().);
 }
 
 class DashboardPrefs {
@@ -37,9 +35,5 @@ final List<UserStats> leaderboardUsers = [
   UserStats(name: 'Noah', focusMinutes: 280),
   UserStats(name: 'You', focusMinutes: 252),
   UserStats(name: 'Mia', focusMinutes: 190),
-  UserStats(name: 'Leo', focusMinutes:
-
-After pasting, run:
-
-```bash
-flutter clean && flutter pub get && flutter analyze
+  UserStats(name: 'Leo', focusMinutes: 150),
+];
