@@ -19,7 +19,7 @@ class MiniLeaderboard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.navySurface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        border: Border.all(color: Colors.white.withValues(alpha: x)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('LEADERBOARD',
