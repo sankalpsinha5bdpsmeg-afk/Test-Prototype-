@@ -1,0 +1,6 @@
+# pubspec.yaml
+dependencies:
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^5.0.0
+  google_mobile_ads: ^5.0.0
+  flutter_overlay_window: ^0.4.5   # floating widget over other apps
