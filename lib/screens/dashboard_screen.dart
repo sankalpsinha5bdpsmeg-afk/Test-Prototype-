@@ -75,6 +75,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
+
                     MiniLeaderboard(users: leaderboardUsers),
                     const SizedBox(height                    _adCard(),
                   ],
