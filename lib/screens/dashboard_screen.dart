@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_colors.dart';
 import '../models/app_state.dart';
 import '../widgets/mini_leaderboard.dart';
@@ -8,6 +9,7 @@ import '../widgets/smooth_reaction_graph.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
@@ -36,7 +38,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         backgroundColor: AppColors.focusMint,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                       ),
                       onPressed: _startSession,
                       icon: const Icon(Icons.play_arrow_rounded,
@@ -75,9 +78,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-
                     MiniLeaderboard(users: leaderboardUsers),
-                    const SizedBox(height                    _adCard(),
+                    const SizedBox(height: 16),
+                    _adCard(),
                   ],
                 ),
               ),
@@ -96,10 +99,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [
-          AppColors.navySurface,
-          Color(0xFF1C2547),
-        ]),
+        gradient: const LinearGradient(
+          colors: [AppColors.navySurface, Color(0xFF1C2547)],
+        ),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -122,8 +124,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 fontSize: 20,
                 fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
-        Text(l,
-            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+        Text(l, style: const TextStyle(color: Colors.white54, fontSize: 11)),
       ],
     );
   }
@@ -133,8 +134,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.navySurface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+       (20),
+        border: Border.all(color: Colors.white 0.06)),
       ),
       child: const Row(
         children: [
