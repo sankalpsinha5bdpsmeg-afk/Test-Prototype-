@@ -31,8 +31,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(20),
                   children: [
-                    if (!SessionState.I.running)
-                      FilledButton.icon(
+                    if (!Session                      FilledButton.icon(
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.focusMint,
                           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -43,8 +42,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         icon: const Icon(Icons.play_arrow_rounded,
                             color: AppColors.navyPrimary),
                         label: const Text('Start focus session',
-                            style: TextStyle(
-                                color: AppColors.navyPrimary,
+                                                           color: AppColors.navyPrimary,
                                 fontWeight: FontWeight.w900,
                                 fontSize: 16)),
                       ),
@@ -53,12 +51,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const Text('Session running',
                           style: TextStyle(color: Colors.white54)),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox),
                     if (DashboardPrefs.I.showStatsBanner) _statsBanner(),
                     const SizedBox(height: 16),
                     if (DashboardPrefs.I.showWeeklyGraph)
                       Container(
-                       .all(16),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: AppColors.navySurface,
                           borderRadius: BorderRadius.circular(20),
@@ -95,53 +93,60 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _statsBanner() => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [
-            AppColors.navySurface,
-            Color(0xFF1C2547),
-          ]),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _stat('12', 'Sessions'),
-            _stat('4.2h', 'Focus'),
-            _stat('280ms', 'Avg reaction'),
-          ],
-        ),
-      );
-
-  Widget _stat(String v, String l) => Column(
+  Widget _statsBanner() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [
+          AppColors.navySurface,
+          Color(0xFF1C2547),
+        ]),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          Text(v,
-              style: const TextStyle(
-                  color: AppColors.focusMint,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900)),
-          const(height: 4),
-          Text(l,
-              style: Colors.white54, fontSize: 11)),
+          _stat('12', 'Sessions'),
+          _stat('4.2h', 'Focus'),
+          _stat('280ms', 'Avg reaction'),
         ],
-      );
+      ),
+    );
+  }
 
-  Widget _adCard() => Container(
-        padding: const EdgeInsets.all(16),
-                 color: AppColors.navySurface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
-        ),
-        child: const Row(
-          children: [
-            Icon(Icons.campaign_rounded, color: AppColors.focusMint),
-            SizedBox(width: 12),
-            Expanded(
-              child: Text('Sponsored — try FocusFlow Pro',
-                  style: TextStyle(color: Colors.white70)),
-            ),
-          ],
-        ),
-      );
+  Widget _stat(String v, String l) {
+    return Column(
+      children: [
+        Text(v,
+            style: const TextStyle(
+                color: AppColors.focusMint,
+                fontSize: 20,
+                fontWeight: FontWeight.w900)),
+        const SizedBox(height: 4),
+        Text(l,
+            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+      ],
+    );
+  }
+
+  Widget _adCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.navySurface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+      ),
+      child: const Row(
+        children: [
+          Icon(Icons.campaign_rounded, color: AppColors.focusMint),
+          SizedBox(width: 12),
+          Expanded(
+            child: Text('Sponsored — try FocusFlow Pro',
+                style: TextStyle(color: Colors.white70)),
+          ),
+        ],
+      ),
+    );
+  }
 }
