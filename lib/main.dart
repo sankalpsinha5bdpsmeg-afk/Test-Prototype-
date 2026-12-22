@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'core/theme/app_colors.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/emergency_stop_screen.dart';
-import 'screens';
+import 'screens/exit_qr_screen.dart';
 import 'screens/qr_scanner_screen.dart';
 
 void main() {
@@ -12,15 +12,12 @@ void main() {
 class RioApp extends StatelessWidget {
   const RioApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Rio',
+  @ 'Rio',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: AppColors.navyPrimary,
-        colorScheme: ColorScheme.dark(
+        colorScheme: const ColorScheme.dark(
           primary: AppColors.focusMint,
           secondary: AppColors.focusMint,
           surface: AppColors.navySurface,
@@ -32,7 +29,7 @@ class RioApp extends StatelessWidget {
         '/': (_) => const DashboardScreen(),
         '/stop': (_) => const EmergencyStopScreen(),
         '/exit-qr': (_) => const ExitQrScreen(),
-        '/scanrScannerScreen(),
+        '/scan': (_) => const QrScannerScreen(),
       },
     );
   }
