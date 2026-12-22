@@ -6,7 +6,7 @@ import 'screens/exit_qr_screen.dart';
 import 'screens/qr_scanner_screen.dart';
 
 void main() {
-  runApp(const RioApp());
+  runApp(const App());
 }
 
 class RioApp extends StatelessWidget {
